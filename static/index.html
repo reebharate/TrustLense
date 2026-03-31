@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="TrustLens is a professional content safety review workspace for assessing suspicious messages, emails, forms, and payment requests."
+    />
+    <title>TrustLens | Content Safety Review</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Sora:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <div class="page-shell">
+      <header class="topbar">
+        <div class="brand-lockup">
+          <div class="brand-mark" aria-hidden="true">TL</div>
+          <div>
+            <p class="overline">Digital Safety Review</p>
+            <h1>TrustLens</h1>
+          </div>
+        </div>
+        <div class="topbar-meta" role="status" aria-live="polite">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span>Review workspace active</span>
+        </div>
+      </header>
+
+      <main id="main-content">
+        <section class="intro-grid">
+          <div class="intro-panel">
+            <p class="overline">Content Safety Review</p>
+            <h2>Review suspicious content before responding, paying, or sharing sensitive information.</h2>
+            <p class="hero-text">
+              TrustLens helps assess messages, emails, forms, and payment requests using clear risk signals,
+              structured scoring, and practical next-step guidance.
+            </p>
+            <div class="hero-actions">
+              <button id="analyze-now" class="primary-button">Go to Review Form</button>
+              <button id="load-demo" class="secondary-button">Use Reference Example</button>
+            </div>
+            <p class="helper-text compact">
+              Use the review form below to analyze one item at a time and generate a safer response draft if needed.
+            </p>
+          </div>
+
+          <aside class="hero-summary card" aria-live="polite">
+            <div class="summary-top">
+              <p class="overline">Current Assessment</p>
+              <span id="hero-badge" class="risk-badge risk-neutral">Awaiting review</span>
+            </div>
+            <h3 id="hero-verdict">No content reviewed yet</h3>
+            <p id="hero-summary" class="muted">
+              Submit content or load a reference example to generate an assessment.
+            </p>
+            <div class="metric-stack" aria-hidden="true">
+              <div>
+                <span>Scam likelihood</span>
+                <i id="hero-scam-bar" style="width: 0%"></i>
+              </div>
+              <div>
+                <span>Privacy exposure</span>
+                <i id="hero-privacy-bar" style="width: 0%"></i>
+              </div>
+              <div>
+                <span>Coercion pressure</span>
+                <i id="hero-coercion-bar" style="width: 0%"></i>
+              </div>
+            </div>
+          </aside>
+        </section>
+
+        <section class="kpi-row" aria-label="Capabilities">
+          <article class="kpi-card">
+            <span>Coverage</span>
+            <strong>Multi-signal review</strong>
+            <p>Assesses scam patterns, privacy exposure, coercion, financial pressure, and impersonation signals.</p>
+          </article>
+          <article class="kpi-card">
+            <span>Output</span>
+            <strong>Clear decisions</strong>
+            <p>Returns a structured verdict, confidence estimate, detected tactics, and recommended next steps.</p>
+          </article>
+          <article class="kpi-card">
+            <span>Use Cases</span>
+            <strong>Everyday workflows</strong>
+            <p>Useful for inbox review, hiring checks, payment requests, customer support, and identity verification.</p>
+          </article>
+        </section>
+
+        <section class="workspace-grid">
+          <div class="card analyzer" id="review-form">
+            <div class="section-heading">
+              <p class="overline">Review Form</p>
+              <h3>Submit content for analysis</h3>
+              <p class="muted">
+                Paste an email, direct message, payment request, form prompt, job offer, or support conversation.
+              </p>
+            </div>
+
+            <div class="input-grid">
+              <label>
+                Context
+                <select id="context">
+                  <option value="message">Message</option>
+                  <option value="email">Email</option>
+                  <option value="job offer">Job Offer</option>
+                  <option value="scholarship form">Scholarship Form</option>
+                  <option value="bank alert">Bank Alert</option>
+                </select>
+              </label>
+              <label>
+                Sender
+                <input id="sender" type="text" placeholder="security@portal-alert.co" />
+                <span class="field-note">Optional</span>
+              </label>
+              <label>
+                Response Tone
+                <select id="rewrite-tone">
+                  <option value="professional">Professional</option>
+                  <option value="calm">Calm</option>
+                  <option value="firm">Firm</option>
+                </select>
+              </label>
+            </div>
+
+            <label class="textarea-label">
+              Content
+              <textarea
+                id="content"
+                rows="8"
+                placeholder="Paste suspicious content here..."
+                aria-describedby="content-help"
+              ></textarea>
+            </label>
+            <p id="content-help" class="helper-text">
+              Supported inputs include emails, DMs, text messages, form prompts, payment requests, and identity checks.
+            </p>
+
+            <div class="action-row">
+              <button id="analyze-button" class="primary-button">Analyze Content</button>
+              <button id="rewrite-button" class="ghost-button">Prepare Safe Response</button>
+              <button id="clear-button" class="tertiary-button">Clear</button>
+            </div>
+
+            <div id="form-status" class="status-message" role="status" aria-live="polite">
+              Ready for input.
+            </div>
+          </div>
+
+          <div class="results-stack">
+            <section class="card results">
+              <div class="section-heading">
+                <div class="title-row">
+                  <div>
+                    <p class="overline">Assessment Summary</p>
+                    <h3 id="verdict-label">Ready for review</h3>
+                  </div>
+                  <span id="verdict-badge" class="risk-badge risk-neutral">Awaiting input</span>
+                </div>
+                <p id="verdict-summary" class="muted" aria-live="polite">
+                  The engine will return a structured safety verdict, risk scoring, and response guidance.
+                </p>
+              </div>
+              <div class="score-grid" id="score-grid" aria-live="polite">
+                <article><span>Overall</span><strong>--</strong></article>
+                <article><span>Scam</span><strong>--</strong></article>
+                <article><span>Privacy</span><strong>--</strong></article>
+                <article><span>Coercion</span><strong>--</strong></article>
+              </div>
+            </section>
+
+            <section class="card">
+              <div class="section-heading">
+                <p class="overline">Detected Signals</p>
+                <h3>Observed tactic patterns</h3>
+              </div>
+              <div id="tactic-list" class="chip-list">
+                <div class="chip neutral-chip">No analysis has been run yet.</div>
+              </div>
+            </section>
+
+            <section class="card">
+              <div class="section-heading">
+                <p class="overline">Observed Entities</p>
+                <h3>Captured sender, links, and monetary cues</h3>
+              </div>
+              <div id="entity-list" class="entity-list">
+                <div class="entity-empty">Entities will appear after analysis.</div>
+              </div>
+            </section>
+          </div>
+        </section>
+
+        <section class="dashboard-grid">
+          <section class="card">
+            <div class="section-heading">
+              <p class="overline">Response Guidance</p>
+              <h3>Recommended next steps</h3>
+            </div>
+            <div id="recommendations" class="recommendations">
+              <p class="muted">Guidance will appear after the content is analyzed.</p>
+            </div>
+          </section>
+
+          <section class="card">
+            <div class="section-heading">
+              <div class="title-row">
+                <div>
+                  <p class="overline">Safe Rewrite</p>
+                  <h3>Verification-first communication</h3>
+                </div>
+                <button id="copy-rewrite-button" class="copy-button" disabled>Copy</button>
+              </div>
+            </div>
+            <div id="rewrite-output" class="rewrite-box" tabindex="0">
+              A safer response draft will appear here after you prepare one.
+            </div>
+          </section>
+        </section>
+
+        <section class="dashboard-grid">
+          <section class="card">
+            <div class="section-heading">
+              <p class="overline">Workflow Trace</p>
+              <h3>How the assessment was formed</h3>
+            </div>
+            <div id="timeline" class="timeline">
+              <div class="timeline-item">
+                <strong>Awaiting input</strong>
+                <p>The workflow trace will populate once content is submitted.</p>
+              </div>
+            </div>
+          </section>
+
+          <section class="card">
+            <div class="section-heading">
+              <p class="overline">Reference Cases</p>
+              <h3>Open a prepared example</h3>
+            </div>
+            <div id="scenario-grid" class="scenario-grid"></div>
+          </section>
+        </section>
+      </main>
+
+      <footer class="footer-note">
+        TrustLens provides decision support. Verify sensitive requests through trusted channels before taking action.
+      </footer>
+    </div>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
